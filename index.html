@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faizan AI Tools — Your work, made easy with AI</title>
+<meta name="description" content="Faizan AI Tools — free tools for the people of Pakistan: CV Maker, Cover Letter Generator, Invoice Maker, Caption Generator and Business Name Generator.">
+<meta name="author" content="Faizan Hashmi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04150e;--panel:#07271a;--panel2:#0a3524;--green:#00d68f;--green2:#00f0a0;--gold:#f5c542;--text:#eafff5;--muted:#a7c9b8;--line:rgba(0,214,143,.22);--radius:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,rgba(0,214,143,.25),transparent 60%),radial-gradient(800px 400px at 0% 20%,rgba(245,197,66,.10),transparent 60%),var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:50;background:rgba(4,21,14,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px}
+.logo-badge{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--green),#009e6b);display:grid;place-items:center;color:#03251a;font-weight:900;box-shadow:0 8px 24px rgba(0,214,143,.35)}
+.nav nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.nav nav a{padding:8px 14px;border-radius:999px;color:var(--muted);font-weight:600;font-size:14px}
+.nav nav a:hover{background:var(--panel2);color:var(--text)}
+.hero{padding:64px 0 40px;text-align:left}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(0,214,143,.08);padding:8px 14px;border-radius:999px;color:var(--muted);font-size:14px;font-weight:600}
+h1{font-size:clamp(38px,7vw,72px);line-height:1.05;font-weight:900;letter-spacing:-1.5px;margin:20px 0 16px}
+h1 .accent{color:var(--green2)}
+.hero p{max-width:680px;color:var(--muted);font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#03251a;font-weight:800;padding:14px 24px;border-radius:999px;border:0;cursor:pointer;font-size:15px;transition:.2s}
+.btn:hover{background:var(--green2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.small{padding:10px 18px;font-size:14px}
+section{padding:44px 0}
+h2{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.8px;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:24px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card .icon{font-size:30px;margin-bottom:10px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+.tool{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:26px;padding:26px;margin-bottom:22px}
+.tool h3{font-size:22px;font-weight:800;margin-bottom:4px}
+.tool .hint{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 5px;text-transform:uppercase;letter-spacing:.6px}
+input,textarea,select{width:100%;background:#03120b;border:1px solid var(--line);border-radius:13px;color:var(--text);padding:12px 14px;font:inherit;font-size:15px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--green);border-color:transparent}
+textarea{min-height:90px;resize:vertical}
+.output{background:#03120b;border:1px dashed var(--line);border-radius:16px;padding:18px;white-space:pre-wrap;word-break:break-word;font-size:15px;min-height:120px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{padding:8px 6px;text-align:left;font-size:14px}
+th{color:var(--muted);text-transform:uppercase;font-size:12px;letter-spacing:.6px}
+td input{padding:9px 10px}
+.total{font-size:20px;font-weight:900;margin-top:14px}
+.total span{color:var(--green2)}
+.cv{background:#fff;color:#14231b;border-radius:16px;padding:28px;min-height:320px}
+.cv h4{font-size:28px;line-height:1.15}
+.cv .role{color:#009e6b;font-weight:800;margin:2px 0 10px}
+.cv .meta{color:#5a6f63;font-size:13.5px;margin-bottom:14px}
+.cv h5{text-transform:uppercase;letter-spacing:1px;font-size:12px;color:#009e6b;margin:16px 0 5px}
+.cv p,.cv li{font-size:14.5px}
+.cv ul{padding-left:18px}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.price{font-size:40px;font-weight:900}
+.price small{font-size:15px;color:var(--muted);font-weight:600}
+.card ul{list-style:none;margin:14px 0}
+.card ul li{padding:5px 0;color:var(--muted)}
+.card ul li::before{content:"✓ ";color:var(--green2);font-weight:900}
+.pop{border-color:var(--gold);position:relative}
+.tag{position:absolute;top:-13px;right:18px;background:var(--gold);color:#3a2a00;font-weight:900;font-size:12px;padding:4px 12px;border-radius:999px}
+.note{color:var(--muted);font-size:14px;margin-top:14px}
+.owner{background:linear-gradient(150deg,#0a3a26,#052015);border:1px solid var(--line);border-radius:30px;padding:42px 30px;text-align:center}
+.monogram{width:96px;height:96px;margin:0 auto 18px;border-radius:28px;background:linear-gradient(135deg,var(--green2),#00b57c);display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;font-size:38px;font-weight:800;color:#04301f;box-shadow:0 0 0 3px rgba(245,197,66,.65),0 18px 40px rgba(0,214,143,.3)}
+.eyebrow{color:var(--gold);font-weight:800;letter-spacing:3px;font-size:13px;text-transform:uppercase}
+.owner-name{font-family:"Playfair Display",Georgia,serif;font-size:clamp(40px,7vw,64px);font-weight:800;line-height:1.1;margin:8px 0 14px}
+.owner-name em{color:var(--gold);font-style:italic}
+.owner p{color:var(--muted);max-width:640px;margin:0 auto}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14.5px}
+footer .fname{font-family:"Playfair Display",Georgia,serif;font-size:19px;color:var(--text)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,80px);background:var(--green);color:#03251a;font-weight:800;padding:12px 22px;border-radius:999px;transition:.3s;z-index:99;opacity:0}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media print{body{background:#fff}header,.hero,section:not(#cv-section),footer,.tool .form-side,.no-print{display:none!important}.tool{border:0;background:#fff;padding:0}.cols{grid-template-columns:1fr}.cv{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-badge">✦</span> Faizan AI Tools</a>
+    <nav>
+      <a href="#tools">Tools</a><a href="#cv-section">CV Maker</a><a href="#pricing">Pricing</a><a href="#owner">Owner</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <div class="hero">
+    <span class="pill">✓ Faizan AI Tools — built for the people of Pakistan</span>
+    <h1>Your work,<br><span class="accent">made easy</span> with AI.</h1>
+    <p>Whether you need a CV, a job letter, a business invoice or a social media caption — everything is ready in minutes, right from your mobile. No complicated steps, no hassle.</p>
+    <div class="cta">
+      <a class="btn" href="#cv-section">Start building your CV →</a>
+      <a class="btn ghost" href="#tools">See all tools</a>
+    </div>
+  </div>
+
+  <section id="tools">
+    <h2>Free Tools</h2>
+    <p class="sub">Five practical tools for everyday work. Pick one and start — everything runs right here in your browser.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">📄</div><h3>CV Maker</h3><p>Build a clean, professional CV with live preview and print it as PDF.</p><a class="btn small" href="#cv-section">Open tool</a></div>
+      <div class="card"><div class="icon">✉️</div><h3>Cover Letter / Job Email</h3><p>Write a polished job application letter in seconds.</p><a class="btn small" href="#letter-section">Open tool</a></div>
+      <div class="card"><div class="icon">🧾</div><h3>Invoice Maker</h3><p>Add items, quantities and prices — totals calculate automatically.</p><a class="btn small" href="#invoice-section">Open tool</a></div>
+      <div class="card"><div class="icon">#️⃣</div><h3>Caption + Hashtags</h3><p>Ready captions and hashtags for your social media posts.</p><a class="btn small" href="#caption-section">Open tool</a></div>
+      <div class="card"><div class="icon">💡</div><h3>Business Name + Slogan</h3><p>Name and slogan ideas for your new business or shop.</p><a class="btn small" href="#business-section">Open tool</a></div>
+    </div>
+  </section>
+
+  <section id="cv-section">
+    <div class="tool">
+      <h3>📄 CV Maker</h3>
+      <p class="hint">Fill in your details and watch your CV update live. Then print or save it as a PDF.</p>
+      <div class="cols">
+        <div class="form-side">
+          <label for="cvName">Full name</label><input id="cvName" placeholder="e.g. Ali Raza">
+          <label for="cvRole">Job title</label><input id="cvRole" placeholder="e.g. Sales Executive">
+          <label for="cvContact">Phone · Email · City</label><input id="cvContact" placeholder="0300-1234567 · ali@email.com · Lahore">
+          <label for="cvSummary">Professional summary</label><textarea id="cvSummary" placeholder="A short line about yourself and your experience."></textarea>
+          <label for="cvSkills">Skills (comma separated)</label><input id="cvSkills" placeholder="MS Excel, Customer Service, Urdu, English">
+          <label for="cvExp">Experience</label><textarea id="cvExp" placeholder="Sales Executive at ABC Store (2022–2026) — handled customers and daily sales."></textarea>
+          <label for="cvEdu">Education</label><input id="cvEdu" placeholder="e.g. Intermediate, Punjab College">
+          <div class="row no-print"><button class="btn" onclick="window.print()">Print / Download PDF</button></div>
+        </div>
+        <div class="cv" id="cvPreview">
+          <h4 id="pName">Your Name</h4>
+          <div class="role" id="pRole">Job Title</div>
+          <div class="meta" id="pContact">Phone · Email · City</div>
+          <h5>Summary</h5><p id="pSummary">Your professional summary will appear here.</p>
+          <h5>Skills</h5><ul id="pSkills"><li>Your skills</li></ul>
+          <h5>Experience</h5><p id="pExp">Your experience will appear here.</p>
+          <h5>Education</h5><p id="pEdu">Your education</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="letter-section">
+    <div class="tool">
+      <h3>✉️ Cover Letter / Job Email Generator</h3>
+      <p class="hint">Enter the details and get a ready-to-send application letter.</p>
+      <div class="cols">
+        <div>
+          <label for="ltName">Your name</label><input id="ltName" placeholder="e.g. Ali Raza">
+          <label for="ltJob">Job title</label><input id="ltJob" placeholder="e.g. Data Entry Operator">
+          <label for="ltCompany">Company name</label><input id="ltCompany" placeholder="e.g. ABC Traders">
+          <label for="ltCity">City</label><input id="ltCity" placeholder="e.g. Karachi">
+          <label for="ltExp">Experience</label><input id="ltExp" placeholder="e.g. 2 years">
+          <label for="ltSkills">Key skills</label><input id="ltSkills" placeholder="e.g. MS Excel, typing, customer dealing">
+          <div class="row"><button class="btn" onclick="genLetter()">Generate letter</button><button class="btn ghost" onclick="copyText('letterOut')">Copy</button></div>
+        </div>
+        <div class="output" id="letterOut">Your letter will appear here.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="invoice-section">
+    <div class="tool">
+      <h3>🧾 Invoice Maker</h3>
+      <p class="hint">Add your items — the total calculates automatically. Copy the invoice text and send it anywhere.</p>
+      <div class="cols">
+        <div>
+          <label for="invBiz">Business name</label><input id="invBiz" placeholder="e.g. Faizan General Store" oninput="calcInvoice()">
+          <label for="invCust">Customer name</label><input id="invCust" placeholder="e.g. Ahmed Khan" oninput="calcInvoice()">
+          <table>
+            <thead><tr><th>Item</th><th style="width:70px">Qty</th><th style="width:110px">Price (Rs)</th><th style="width:40px"></th></tr></thead>
+            <tbody id="invRows"></tbody>
+          </table>
+          <div class="row"><button class="btn small ghost" onclick="addRow()">+ Add item</button></div>
+          <div class="total">Total: <span id="invTotal">Rs 0</span></div>
+        </div>
+        <div>
+          <div class="output" id="invOut">Your invoice will appear here.</div>
+          <div class="row"><button class="btn" onclick="copyText('invOut')">Copy invoice text</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="caption-section">
+    <div class="tool">
+      <h3>#️⃣ Caption + Hashtag Generator</h3>
+      <p class="hint">Type your topic and get ready captions with hashtags for Facebook, Instagram, TikTok or YouTube.</p>
+      <div class="cols">
+        <div>
+          <label for="capTopic">Post topic</label><input id="capTopic" placeholder="e.g. funny animal facts">
+          <label for="capStyle">Style</label>
+          <select id="capStyle"><option>Funny</option><option>Motivational</option><option>Business</option><option>Islamic</option></select>
+          <div class="row"><button class="btn" onclick="genCaption()">Generate captions</button><button class="btn ghost" onclick="copyText('capOut')">Copy</button></div>
+        </div>
+        <div class="output" id="capOut">Your captions will appear here.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="business-section">
+    <div class="tool">
+      <h3>💡 Business Name + Slogan Generator</h3>
+      <p class="hint">Give a keyword and business type — get name and slogan ideas instantly.</p>
+      <div class="cols">
+        <div>
+          <label for="bizKey">Keyword</label><input id="bizKey" placeholder="e.g. Faizan, Star, Fresh">
+          <label for="bizType">Business type</label><input id="bizType" placeholder="e.g. Mobile Shop, Restaurant, Clothing">
+          <div class="row"><button class="btn" onclick="genBusiness()">Generate ideas</button><button class="btn ghost" onclick="copyText('bizOut')">Copy</button></div>
+        </div>
+        <div class="output" id="bizOut">Your business ideas will appear here.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <p class="sub">Start free. Upgrade when your work grows.</p>
+    <div class="price-grid">
+      <div class="card">
+        <h3>Free</h3><div class="price">Rs 0</div>
+        <ul><li>All 5 tools</li><li>Unlimited use in browser</li><li>Copy and print</li></ul>
+        <a class="btn ghost" href="#tools">Start free</a>
+      </div>
+      <div class="card pop">
+        <span class="tag">POPULAR</span>
+        <h3>Pro</h3><div class="price">Rs 499 <small>/ month</small></div>
+        <ul><li>Everything in Free</li><li>Premium CV designs</li><li>Saved creations</li><li>Priority support</li></ul>
+        <button class="btn" disabled style="opacity:.55;cursor:not-allowed">Coming soon</button>
+      </div>
+    </div>
+    <p class="note">Note: Pro payment is not active yet. All tools are currently free to use.</p>
+  </section>
+
+  <section id="owner">
+    <div class="owner">
+      <div class="monogram">FH</div>
+      <div class="eyebrow">Founder &amp; Owner</div>
+      <div class="owner-name">Faizan <em>Hashmi</em></div>
+      <p>This website belongs solely to <strong>Faizan Hashmi</strong> and he runs it himself — built for the ordinary people of Pakistan so that everyday work like a CV, an invoice or a job letter can be done from a mobile phone, without depending on anyone. Whatever you create here is yours.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fname">Faizan Hashmi</div>
+    <div>© 2026 Faizan AI Tools — Made in Pakistan 🇵🇰 · Owner: Faizan Hashmi</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function copyText(id){const el=$(id);const text=el.innerText||el.textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast('Copied!')).catch(()=>fallbackCopy(text))}else fallbackCopy(text)}
+function fallbackCopy(text){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied!')}catch(e){toast('Copy failed')}ta.remove()}
+
+/* CV Maker */
+function bindCV(inputId,previewId,fallback){$(inputId).addEventListener('input',e=>{$(previewId).textContent=e.target.value.trim()||fallback})}
+bindCV('cvName','pName','Your Name');bindCV('cvRole','pRole','Job Title');bindCV('cvContact','pContact','Phone · Email · City');
+bindCV('cvSummary','pSummary','Your professional summary will appear here.');bindCV('cvExp','pExp','Your experience will appear here.');bindCV('cvEdu','pEdu','Your education');
+$('cvSkills').addEventListener('input',e=>{const items=e.target.value.split(',').map(s=>s.trim()).filter(Boolean);$('pSkills').innerHTML=(items.length?items:['Your skills']).map(s=>'<li>'+s.replace(/</g,'&lt;')+'</li>').join('')});
+
+/* Cover Letter */
+function genLetter(){
+  const name=$('ltName').value.trim()||'Your Name',job=$('ltJob').value.trim()||'the advertised position',
+  company=$('ltCompany').value.trim()||'your company',city=$('ltCity').value.trim(),
+  exp=$('ltExp').value.trim(),skills=$('ltSkills').value.trim();
+  let letter='Subject: Application for '+job+' - '+name+'\n\nAssalamualaikum '+company+' Team,\n\nI am applying for the '+job+' position'+(city?' in '+city:'')+'.';
+  if(exp)letter+=' I have '+exp+' of experience.';
+  if(skills)letter+=' My key skills include '+skills+'.';
+  letter+='\n\nMy CV is attached for your review. I would welcome the opportunity to discuss how I can contribute to your team.\n\nThank you for your time and consideration.\n\nRegards,\n'+name;
+  $('letterOut').textContent=letter;
+}
+
+/* Invoice Maker */
+function addRow(name,qty,price){
+  const tr=document.createElement('tr');
+  tr.innerHTML='<td><input class="inv-name" placeholder="Item name" value="'+(name||'')+'"></td>'+
+    '<td><input class="inv-qty" type="number" min="0" value="'+(qty||1)+'"></td>'+
+    '<td><input class="inv-price" type="number" min="0" value="'+(price||'')+'" placeholder="0"></td>'+
+    '<td><button class="btn small ghost" onclick="this.closest(\'tr\').remove();calcInvoice()" title="Remove">✕</button></td>';
+  tr.querySelectorAll('input').forEach(i=>i.addEventListener('input',calcInvoice));
+  $('invRows').appendChild(tr);calcInvoice();
+}
+function calcInvoice(){
+  const biz=$('invBiz').value.trim()||'My Business',cust=$('invCust').value.trim()||'Customer';
+  let total=0,lines=[];
+  document.querySelectorAll('#invRows tr').forEach(tr=>{
+    const name=tr.querySelector('.inv-name').value.trim(),qty=parseFloat(tr.querySelector('.inv-qty').value)||0,price=parseFloat(tr.querySelector('.inv-price').value)||0;
+    if(name||price){const amt=qty*price;total+=amt;lines.push((name||'Item')+'  x'+qty+'  @ Rs '+price.toLocaleString()+'  =  Rs '+amt.toLocaleString())}
+  });
+  $('invTotal').textContent='Rs '+total.toLocaleString();
+  $('invOut').textContent='INVOICE\n'+biz+'\nCustomer: '+cust+'\nDate: '+new Date().toLocaleDateString('en-GB')+'\n--------------------------\n'+(lines.length?lines.join('\n'):'(add items)')+'\n--------------------------\nTOTAL: Rs '+total.toLocaleString()+'\n\nThank you for your business!';
+}
+addRow('',1,'');addRow('',1,'');
+
+/* Caption Generator */
+function genCaption(){
+  const topic=($('capTopic').value.trim()||'amazing facts'),style=$('capStyle').value;
+  const tag='#'+topic.toLowerCase().replace(/[^a-z0-9 ]/g,'').trim().replace(/\s+/g,'');
+  const openers={Funny:['Ruko! Ye baat aap ne pehle kabhi nahi suni hogi 😂','Hansna mana hai... koshish karke dekho 😂','Ye dekh kar aap hairan reh jayenge! 😲'],
+    Motivational:['Mehnat kabhi zaya nahi jati 💪','Aaj ka din aapka hai, bas rukna mat ✨','Choti koshish, bara natija 🌱'],
+    Business:['Quality jo aapko pasand aayegi ✅','Behtareen service, munasib qeemat 💼','Aaj hi order karein, limited offer! 🔥'],
+    Islamic:['Allah par tawakkul karo, Allah kaafi hai 🤲','Sabr karo, Allah sabr karne walon ke saath hai 🤲','Shukar karo, Allah aur dega 🤲']};
+  const tags={Funny:'#funny #viral #trending #urdu #pakistan #fyp',Motivational:'#motivation #success #urdu #pakistan #viral',Business:'#business #pakistan #sale #offer #shopnow',Islamic:'#islamic #deen #urdu #pakistan #islamicshorts'};
+  const caps=openers[style].map((o,i)=>(i+1)+'. '+o+'\n'+topic.charAt(0).toUpperCase()+topic.slice(1)+' — poori video dekhein aur comment mein batayein kaisa laga!\n'+tag+' '+tags[style]+' #shorts');
+  $('capOut').textContent=caps.join('\n\n');
+}
+
+/* Business Name Generator */
+function genBusiness(){
+  const key=($('bizKey').value.trim()||'Star'),type=($('bizType').value.trim()||'Business');
+  const suffixes=['Hub','Point','Mart','Zone','Express','Studio','Center','World'];
+  const slogans=['Quality you can trust','Your satisfaction, our pride','Best service, honest price','Made for the people of Pakistan','Where quality meets value','Serving you with heart'];
+  let out='Business name ideas for "'+key+'" ('+type+'):\n\n';
+  suffixes.forEach((s,i)=>{out+=(i+1)+'. '+key+' '+s+' — '+slogans[i%slogans.length]+'\n'});
+  out+='\n'+(suffixes.length+1)+'. '+key+' '+type+' — '+slogans[0]+'\n';
+  out+=(suffixes.length+2)+'. The '+key+' '+type+' — '+slogans[3];
+  $('bizOut').textContent=out;
+}
+</script>
+</body>
+</html>
